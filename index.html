@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Designer & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #F9F8F6;
+            --accent-color: #1A1A1A;
+            --text-secondary: #666666;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-auto-rows: 10px;
+            gap: 24px;
+        }
+
+        .project-card {
+            grid-row-end: span 40;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .project-card.short { grid-row-end: span 30; }
+        .project-card.tall { grid-row-end: span 50; }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: var(--accent-color);
+            transition: width .3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-text {
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference px-8 py-6 flex justify-between items-center text-white">
+        <a href="#" class="text-xl font-bold tracking-tighter">CORA.</a>
+        <div class="hidden md:flex space-x-12 text-sm font-medium tracking-widest uppercase">
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button class="md:hidden" id="mobile-menu-btn">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-24 pt-20">
+        <div class="max-w-6xl">
+            <span class="inline-block mb-6 text-sm tracking-[0.3em] uppercase opacity-60">Based in Hong Kong — EdUHK</span>
+            <h1 class="hero-text text-6xl md:text-9xl font-bold mb-8">
+                Crafting <span class="serif italic font-normal">digital</span> experiences that resonate.
+            </h1>
+            <div class="flex flex-col md:flex-row md:items-center space-y-6 md:space-y-0 md:space-x-12">
+                <a href="#work" class="bg-black text-white px-8 py-4 rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors inline-flex items-center">
+                    View Portfolio <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                </a>
+                <p class="max-w-xs text-zinc-500 text-sm leading-relaxed">
+                    A multidisciplinary designer specializing in UI/UX, interaction design, and high-end web development.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Masonry Section -->
+    <section id="work" class="px-6 md:px-24 py-32 bg-white">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Selected Works</h2>
+                <p class="text-zinc-500 uppercase tracking-widest text-xs">2023 — 2024 Projects</p>
+            </div>
+        </div>
+
+        <div class="masonry-grid">
+            <!-- Project 1 -->
+            <div class="project-card tall group cursor-pointer">
+                <div class="overflow-hidden bg-zinc-100 mb-4 h-full">
+                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800" alt="Digital Law Paper" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <h3 class="text-xl font-bold">The Future of Digital Law</h3>
+                <p class="text-zinc-400 text-sm uppercase tracking-wider mt-1">Academic Paper</p>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card short group cursor-pointer">
+                <div class="overflow-hidden bg-zinc-100 mb-4 h-full">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19255a7a?auto=format&fit=crop&q=80&w=800" alt="Work 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <h3 class="text-xl font-bold">Sphere E-Commerce</h3>
+                <p class="text-zinc-400 text-sm uppercase tracking-wider mt-1">UX Research & Design</p>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card group cursor-pointer">
+                <div class="overflow-hidden bg-zinc-100 mb-4 h-full">
+                    <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=800" alt="Work 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <h3 class="text-xl font-bold">Aura Architecture</h3>
+                <p class="text-zinc-400 text-sm uppercase tracking-wider mt-1">Web Development</p>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card tall group cursor-pointer">
+                <div class="overflow-hidden bg-zinc-100 mb-4 h-full">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800" alt="Work 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <h3 class="text-xl font-bold">Nexa Tech Ecosystem</h3>
+                <p class="text-zinc-400 text-sm uppercase tracking-wider mt-1">Product Design</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="px-6 md:px-24 py-32 border-t border-zinc-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-10 leading-tight">
+                    Beyond the <span class="serif italic font-normal">pixel</span>, I create value.
+                </h2>
+                <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                    Hi, I'm Cora. As a student at the Education University of Hong Kong (EdUHK), I bridge the gap between education, design, and technology. My approach is rooted in simplicity, accessibility, and creating impactful learning and digital experiences.
+                </p>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-2">My Focus</h4>
+                        <ul class="text-sm text-zinc-500 space-y-1">
+                            <li>Educational Technology</li>
+                            <li>Digital Law & Policy</li>
+                            <li>Interface Design</li>
+                            <li>Research</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">EdUHK Academics</h4>
+                        <ul class="text-sm text-zinc-500 space-y-1">
+                            <li>Ranked 1st in Class</li>
+                            <li>Digital Law Course</li>
+                            <li>[Paste Course 3 Here]</li>
+                            <li>[Paste Course 4 Here]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal h-[500px] md:h-[600px]">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="px-6 md:px-24 py-32 bg-zinc-900 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="serif text-5xl md:text-8xl mb-12 italic">Let's build something beautiful together.</h2>
+            <a href="mailto:hello@cora.com" class="text-2xl md:text-4xl font-light border-b border-white/30 hover:border-white transition-colors pb-2">
+                hello@cora.com
+            </a>
+            
+            <div class="flex justify-center space-x-8 mt-24 text-sm tracking-widest uppercase opacity-60">
+                <a href="#" class="hover:opacity-100 transition-opacity">LinkedIn</a>
+                <a href="#" class="hover:opacity-100 transition-opacity">Twitter</a>
+                <a href="#" class="hover:opacity-100 transition-opacity">Instagram</a>
+                <a href="#" class="hover:opacity-100 transition-opacity">Dribbble</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="px-6 md:px-24 py-12 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400 bg-zinc-900 border-t border-white/5">
+        <p>&copy; 2024 Cora. All Rights Reserved.</p>
+        <p class="mt-4 md:mt-0">Designed & Developed by Cora</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Simulation
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const nav = document.querySelector('nav');
+            // Simplified interaction for demo
+            nav.classList.toggle('bg-zinc-900');
+        });
+
+        // Smooth reveal for images on load
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
